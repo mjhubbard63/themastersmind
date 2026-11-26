@@ -8,6 +8,12 @@
     <h1 style="margin: 0 0 14px 0; font-size: 36px; line-height: 1.18; font-weight: 900; color: #ffffff;">
       THE MASTER&rsquo;S MIND
     </h1>
+        JOIN LIST &amp; ENTER THE HUB &rarr;
+      </button>
+    </form>
+
+    <div id="capture-status" style="margin-top: 16px; min-height: 24px; font-size: 16px; font-weight: 700; color: #fde68a;"></div>
+
 
     <p style="margin: 0 0 24px 0; font-size: 19px; line-height: 1.5; color: #e2e8f0;">
       Enter your name and email to join the list and head straight into the Hub—unlock welcome tokens, explore the eBook bundle qualification path through New Year&rsquo;s Day, and enjoy the holiday spirit.
@@ -36,12 +42,6 @@
         type="submit"
         style="width: 100%; margin-top: 6px; padding: 18px 24px; font-size: 20px; font-weight: 900; letter-spacing: 0.5px; color: #ffffff; background: #dc2626; border: 2px solid #fca5a5; border-radius: 12px; cursor: pointer; box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);"
       >
-        JOIN LIST &amp; ENTER THE HUB &rarr;
-      </button>
-    </form>
-
-    <div id="capture-status" style="margin-top: 16px; min-height: 24px; font-size: 16px; font-weight: 700; color: #fde68a;"></div>
-
   </div>
 </div>
 
@@ -73,25 +73,31 @@
     btnEl.disabled = true;
     btnEl.style.opacity = "0.8";
     statusEl.textContent = "Saving your spot and opening the Hub...";
-
-    try {
+   try {
       sessionStorage.setItem("tmmmc_subscriber_name", payload.name);
       sessionStorage.setItem("tmmmc_subscriber_email", payload.email);
 
-      if (CAPTURE_ENDPOINT) {
-        await fetch(CAPTURE_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+      const supabase = createClient(
+        "https://bpdxhsryvsjraagodkff.supabase.co",
+        "sb_publishable_0fqJ1sWihN3gs0xecA8EbQ_K4LXPgpB"
+      );
+
+      const { error } = await supabase
+        .from("subscribers")
+        .insert([{ name: payload.name, email: payload.email }]);
+
+      if (error) {
+        console.error("Supabase insert failed:", error);
       }
     } catch (err) {
       // Still allow smooth transition if storage/network is restricted
     }
 
     setTimeout(function () {
-      window.location.href = HUB_REDIRECT_URL;
+      window.location.href = "https://the-mastersmind.com";
     }, 650);
-  }
+
+
 </script>
 
