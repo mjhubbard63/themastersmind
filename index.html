@@ -1,5 +1,72 @@
 <div id="email-capture-portal" style="min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 28px 16px; background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%); font-family: Arial, Helvetica, sans-serif; color: #f8fafc; box-sizing: border-box;">
   <div style="width: 100%; max-width: 680px; background: #090d16; border: 2px solid #d4af37; border-radius: 18px; padding: 36px 32px; box-shadow: 0 0 36px rgba(212, 175, 55, 0.22); text-align: center;">
+<!-- Streaming Ticker Bar -->
+<style>
+  .mm-ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: rgba(212, 175, 55, 0.08);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 6px 0;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    color: #e6c86e;
+    white-space: nowrap;
+  }
+
+  .mm-ticker-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding-left: 100%;
+    animation: mm-ticker-scroll 26s linear infinite;
+  }
+
+  .mm-ticker-wrap:hover .mm-ticker-track {
+    animation-play-state: paused;
+  }
+
+  .mm-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mm-ticker-label {
+    font-weight: 700;
+    color: #f3dc94;
+    text-transform: uppercase;
+  }
+
+  @keyframes mm-ticker-scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+</style>
+
+<div class="mm-ticker-wrap" aria-label="Announcements Ticker">
+  <div class="mm-ticker-track">
+    <span class="mm-ticker-item"><span class="mm-ticker-label">NOW OPEN</span> 🌐 WELCOME TO THE HUB</span>
+    <span class="mm-ticker-item">🔭 Deep Space Telescope</span>
+    <span class="mm-ticker-item">UP Academy</span>
+    <span class="mm-ticker-item">🏦 Le Cartel Noire Bank</span>
+    <span class="mm-ticker-item">Reunification</span>
+
+    <!-- Duplicate sequence for smooth continuous loop -->
+    <span class="mm-ticker-item"><span class="mm-ticker-label">NOW OPEN</span> 🌐 WELCOME TO THE HUB</span>
+    <span class="mm-ticker-item">🔭 Deep Space Telescope</span>
+    <span class="mm-ticker-item">UP Academy</span>
+    <span class="mm-ticker-item">🏦 Le Cartel Noire Bank</span>
+    <span class="mm-ticker-item">Reunification</span>
+  </div>
+</div>
+
 
     <div style="display: inline-block; background: rgba(212, 175, 55, 0.14); border: 1px solid #d4af37; color: #fde68a; font-size: 14px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 7px 16px; border-radius: 999px; margin-bottom: 18px;">
       Member Access &bull; Join the List &amp; Enter the Hub
