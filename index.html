@@ -118,51 +118,62 @@ const HUB_REDIRECT_URL = "https://the-mastersmind.com";
   // Optional: Replace with your form/webhook/API endpoint if posting subscriber data
   const CAPTURE_ENDPOINT = "";
 
-  async function handleListCapture(event) {
+ async function handleListCapture(event) {
+  if (event) {
     event.preventDefault();
+  }
 
-    const nameInput = document.getElementById("subscriber-name");
-    const emailInput = document.getElementById("subscriber-email");
-    const statusEl = document.getElementById("capture-status");
-    const btnEl = document.getElementById("capture-submit-btn");
+  const nameInput = document.getElementById("subscriber-name");
+  const emailInput = document.getElementById("subscriber-email");
+  const statusEl = document.getElementById("capture-status");
+  const btnEl = document.getElementById("capture-submit-btn");
 
-    const payload = {
-      name: nameInput.value.trim(),
-      email: emailInput.value.trim()
-    };
+  const payload = {
+    name: nameInput ? nameInput.value.trim() : "",
+    email: emailInput ? emailInput.value.trim() : "",
+  };
 
-    if (!payload.name || !payload.email) {
+  if (!payload.name || !payload.email) {
+    if (statusEl) {
       statusEl.textContent = "Please enter both your name and email address.";
-      return;
     }
+    return;
+  }
 
+  if (btnEl) {
     btnEl.disabled = true;
     btnEl.style.opacity = "0.8";
+  }
+  if (statusEl) {
     statusEl.textContent = "Saving your spot and opening the Hub...";
-   try {
-      sessionStorage.setItem("tmmmc_subscriber_name", payload.name);
-      sessionStorage.setItem("tmmmc_subscriber_email", payload.email);
+  }
 
-      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-      const supabase = createClient(
-        "https://bpdxhsryvsjraagodkff.supabase.co",
-        "sb_publishable_0fqJ1sWihN3gs0xecA8EbQ_K4LXPgpB"
-      );
+  try {
+    sessionStorage.setItem("tmmmc_subscriber_name", payload.name);
+    sessionStorage.setItem("tmmmc_subscriber_email", payload.email);
 
-      const { error } = await supabase
-        .from("subscribers")
-        .insert([{ name: payload.name, email: payload.email }]);
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    const supabase = createClient(
+      "https://bpdxhsryvsjraagodkff.supabase.co",
+      "sb_publishable_0fqJ1sWihN3gs0xecA8EbQ_K4LXPgpB"
+    );
 
-      if (error) {
-        console.error("Supabase insert failed:", error);
-      }
-    } catch (err) {
-      // Still allow smooth transition if storage/network is restricted
+    const { error } = await supabase
+      .from("subscribers")
+      .insert([{ name: payload.name, email: payload.email }]);
+
+    if (error) {
+      console.error("Supabase insert failed:", error);
     }
+  } catch (err) {
+    // Still allow smooth transition if storage/network is restricted
+  }
 
-    setTimeout(function () {
-      window.location.href = "https://the-mastersmind.com";
-    }, 650);
+  setTimeout(function () {
+    window.location.href = HUB_REDIRECT_URL;
+  }, 650);
+}
+
 
 
 </script>
