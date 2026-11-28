@@ -100,7 +100,15 @@
         required
         placeholder="Your Best Email Address *"
         style="width: 100%; padding: 14px 16px; font-size: 17px; border-radius: 10px; border: 1px solid #475569; background: #111827; color: #ffffff; box-sizing: border-box;"
-      />
+      /> 
+<input
+  id="subscriber-inviter"
+  name="inviter"
+  type="text"
+  placeholder="Who is Your Inviter"
+  style="width: 100%; padding: 14px 16px; font-size: 17px;"
+/>
+
 
       <button
         id="capture-submit-btn"
@@ -125,12 +133,14 @@ const HUB_REDIRECT_URL = "https://mjhubbard58.systeme.io/";
 
   const nameInput = document.getElementById("subscriber-name");
   const emailInput = document.getElementById("subscriber-email");
+  const inviterInput = document.getElementById("subscriber-inviter");
   const statusEl = document.getElementById("capture-status");
   const btnEl = document.getElementById("capture-submit-btn");
 
   const payload = {
     name: nameInput ? nameInput.value.trim() : "",
     email: emailInput ? emailInput.value.trim() : "",
+    inviter: inviterInput ? inviterInput.value.trim() : "",
   };
 
   if (!payload.name || !payload.email) {
@@ -151,6 +161,7 @@ const HUB_REDIRECT_URL = "https://mjhubbard58.systeme.io/";
   try {
     sessionStorage.setItem("tmmmc_subscriber_name", payload.name);
     sessionStorage.setItem("tmmmc_subscriber_email", payload.email);
+    sessionStorage.setItem("tmmmc_subscriber_inviter", payload.inviter);
 
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
     const supabase = createClient(
@@ -160,7 +171,11 @@ const HUB_REDIRECT_URL = "https://mjhubbard58.systeme.io/";
 
     const { error } = await supabase
       .from("subscribers")
-      .insert([{ name: payload.name, email: payload.email }]);
+      .insert([{
+        name: payload.name,
+        email: payload.email,
+        inviter: payload.inviter || null
+      }]);
 
     if (error) {
       console.error("Supabase insert failed:", error);
@@ -173,7 +188,6 @@ const HUB_REDIRECT_URL = "https://mjhubbard58.systeme.io/";
     window.location.href = HUB_REDIRECT_URL;
   }, 650);
 }
-
 
 
 </script>
