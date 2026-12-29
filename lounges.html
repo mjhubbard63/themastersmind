@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMMMC Private Lounges &amp; Directory</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f5f7; margin: 0; padding: 24px; color: #111827; }
+    .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 18px; }
+    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .tabs, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.tab, button.pill, button.mode { padding: 8px 14px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; }
+    button.active { background: #065f46; color: #fff; border-color: #065f46; }
+    .notice { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 14px; font-size: 14px; }
+    form { display: grid; gap: 10px; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
+    button.primary { background: #111827; color: #fff; border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 700; cursor: pointer; width: fit-content; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; color: #374151; }
+    .post { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .gate-banner { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 14px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="gateAlert" class="gate-banner" style="display:none;">
+      Conduct agreement not found. <a href="./onboarding.html">Complete Onboarding &amp; Conduct Gate</a> first.
+    </div>
+
+    <section class="card top">
+      <div>
+        <h1 style="margin:0 0 4px;font-size:22px;">TMMMC Private Lounges</h1>
+        <div id="memberMeta" style="font-size:13px;color:#4b5563;">Loading member status...</div>
+      </div>
+      <div class="tabs">
+        <button class="mode active" id="tableModeBtn" type="button">Table View</button>
+        <button class="mode" id="feedModeBtn" type="button">Feed View</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs" id="roomTabs"></div>
+      <div class="notice" id="pinnedNotice" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px;font-size:16px;">Share in Lounge</h2>
+      <form id="postForm">
+        <input id="postTitle" type="text" required placeholder="Post title..." />
+        <textarea id="postBody" rows="3" required placeholder="Mission-focused note, reading reflection, or event update..."></textarea>
+        <button class="primary" type="submit">Publish Post</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="top" style="margin-bottom:12px;">
+        <h2 style="margin:0;font-size:16px;">Lounge Entries</h2>
+        <div class="filters" id="pillarFilters"></div>
+      </div>
+      <div id="tableView">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Room</th>
+              <th>Pillar</th>
+              <th>Status</th>
+              <th>Author</th>
+            </tr>
+          </thead>
+          <tbody id="postsTbody"></tbody>
+        </table>
+      </div>
+      <div id="feedView" style="display:none;"></div>
+    </section>
+  </div>
+
+  <script>
+    const ROOMS = [
+      {
+        id: 'fd2014f9-1f90-41d3-9dc1-c47e1d0905',
+        title: 'Reading Club & Cafe',
+        pillar: 'Rejuvenation',
+        notice: 'Member Protocol: No recruiting or soliciting allowed. See something, say something.'
+      },
+      {
+        id: '7444def5-3b0d-47e3-8829-55029c3c',
+        title: 'New Member Onboarding',
+        pillar: 'Restoration',
+        notice: 'Member Protocol: Only approved TMMMC tracks in this lounge. Zero-tolerance eviction for violations.'
+      },
+      {
+        id: '3cc0b500-0db5-449b-9a31-de5c97be',
+        title: 'Ecosystem & Events',
+        pillar: 'Reunification',
+        notice: 'Member Protocol: Respectful, mission-focused dialogue only. See something, say something.'
+      }
+    ];
+    const PILLARS = ['All', 'Restoration', 'Rejuvenation', 'Reunification'];
+
+    const onboarding = JSON.parse(localStorage.getItem('tmmmc_onboarding') || 'null');
+    if (!onboarding || !onboarding.conduct_agreed) {
+      document.getElementById('gateAlert').style.display = 'block';
+      document.getElementById('memberMeta').textContent = 'Guest preview — conduct gate pending';
+    } else {
+      document.getElementById('memberMeta').textContent =
+        `${onboarding.full_name} · ${onboarding.track} · ${onboarding.welcome_tokens || 10} welcome tokens`;
+    }
+
+    let activeRoom = ROOMS[0];
+    let activePillar = 'All';
+    let posts = JSON.parse(localStorage.getItem('tmmmc_lounge_posts') || '[]');
+
+    const roomTabs = document.getElementById('roomTabs');
+    const pillarFilters = document.getElementById('pillarFilters');
+
+    function renderTabs() {
+      roomTabs.innerHTML = '';
+      ROOMS.forEach((r) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab' + (r.id === activeRoom.id ? ' active' : '');
+        btn.textContent = r.title;
+        btn.onclick = () => { activeRoom = r; renderAll(); };
+        roomTabs.appendChild(btn);
+      });
+
+      pillarFilters.innerHTML = '';
+      PILLARS.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill' + (p === activePillar ? ' active' : '');
+        btn.textContent = p;
+        btn.onclick = () => { activePillar = p; renderPosts(); };
+        pillarFilters.appendChild(btn);
+      });
+    }
+
+    function renderPosts() {
+      const visible = posts.filter((p) =>
+        p.roomId === activeRoom.id && (activePillar === 'All' || p.pillar === activePillar)
+      );
+      const tbody = document.getElementById('postsTbody');
+      const feed = document.getElementById('feedView');
+      tbody.innerHTML = '';
+      feed.innerHTML = '';
+
+      if (!visible.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#6b7280;">No posts in this view yet.</td></tr>';
+        feed.innerHTML = '<p style="color:#6b7280;">No posts in this view yet.</p>';
+        return;
+      }
+
+      visible.forEach((p) => {
+        tbody.innerHTML += `<tr><td>${p.title}</td><td>${p.roomTitle}</td><td>${p.pillar}</td><td>${p.status}</td><td>${p.author}</td></tr>`;
+        feed.innerHTML += `<article class="post"><strong>${p.title}</strong> <span style="color:#6b7280;font-size:12px;">(${p.pillar})</span><p style="margin:6px 0 0;">${p.body}</p></article>`;
+      });
+    }
+
+    function renderAll() {
+      document.getElementById('pinnedNotice').textContent = activeRoom.notice;
+      renderTabs();
+      renderPosts();
+    }
+
+    document.getElementById('postForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!onboarding || !onboarding.conduct_agreed) {
+        window.location.href = './onboarding.html';
+        return;
+      }
+      posts.unshift({
+        title: document.getElementById('postTitle').value.trim(),
+        body: document.getElementById('postBody').value.trim(),
+        roomId: activeRoom.id,
+        roomTitle: activeRoom.title,
+        pillar: activeRoom.pillar,
+        status: 'published',
+        author: onboarding.full_name
+      });
+      localStorage.setItem('tmmmc_lounge_posts', JSON.stringify(posts));
+      e.target.reset();
+      renderPosts();
+    });
+
+    document.getElementById('tableModeBtn').onclick = () => {
+      document.getElementById('tableView').style.display = 'block';
+      document.getElementById('feedView').style.display = 'none';
+      document.getElementById('tableModeBtn').classList.add('active');
+      document.getElementById('feedModeBtn').classList.remove('active');
+    };
+
+    document.getElementById('feedModeBtn').onclick = () => {
+      document.getElementById('tableView').style.display = 'none';
+      document.getElementById('feedView').style.display = 'block';
+      document.getElementById('feedModeBtn').classList.add('active');
+      document.getElementById('tableModeBtn').classList.remove('active');
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
