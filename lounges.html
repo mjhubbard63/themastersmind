@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TMMMC Private Lounges &amp; Directory</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f4f5f7; margin: 0; padding: 24px; color: #111827; }
-    .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 18px; }
-    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; }
-    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .tabs, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    button.tab, button.pill, button.mode { padding: 8px 14px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; }
+    <style>
+    body { font-family: Arial, sans-serif; font-size: 19px; line-height: 1.5; background: #f4f5f7; margin: 0; padding: 24px; color: #111827; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .tabs, .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+    button.tab, button.pill, button.mode { padding: 10px 18px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 18px; font-weight: 600; }
     button.active { background: #065f46; color: #fff; border-color: #065f46; }
-    .notice { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 14px; font-size: 14px; }
-    form { display: grid; gap: 10px; }
-    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
-    button.primary { background: #111827; color: #fff; border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 700; cursor: pointer; width: fit-content; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
-    th { background: #f9fafb; color: #374151; }
-    .post { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .gate-banner { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 14px; font-size: 14px; }
+    .notice { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 18px; font-size: 18px; line-height: 1.5; }
+    form { display: grid; gap: 12px; }
+    input, textarea, select { width: 100%; padding: 14px 16px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 19px; box-sizing: border-box; }
+    button.primary { background: #111827; color: #fff; border: 0; border-radius: 10px; padding: 14px 22px; font-size: 19px; font-weight: 700; cursor: pointer; width: fit-content; }
+    table { width: 100%; border-collapse: collapse; font-size: 18px; }
+    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; color: #374151; font-size: 18px; }
+    .post { border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; margin-bottom: 14px; font-size: 19px; }
+    .gate-banner { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 18px; font-size: 18px; }
   </style>
 </head>
 <body>
@@ -46,7 +46,7 @@
     </section>
 
     <section class="card">
-      <h2 style="margin:0 0 10px;font-size:16px;">Share in Lounge</h2>
+      <h2 style="margin:0 0 10px;font-size:18px;">Share in Lounge</h2>
       <form id="postForm">
         <input id="postTitle" type="text" required placeholder="Post title..." />
         <textarea id="postBody" rows="3" required placeholder="Mission-focused note, reading reflection, or event update..."></textarea>
@@ -56,7 +56,7 @@
 
     <section class="card">
       <div class="top" style="margin-bottom:12px;">
-        <h2 style="margin:0;font-size:16px;">Lounge Entries</h2>
+        <h2 style="margin:0;font-size:18px;">Lounge Entries</h2>
         <div class="filters" id="pillarFilters"></div>
       </div>
       <div id="tableView">
