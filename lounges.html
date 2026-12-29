@@ -4,26 +4,123 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TMMMC Private Lounges &amp; Directory</title>
-    <style>
-   body { font-family: Arial, sans-serif; font-size: 19px; line-height: 1.5; background: linear-gradient(rgba(10, 18, 28, 0.35), rgba(10, 18, 28, 0.45)), url("./kilimanjaro-bg.jpg") center / cover no-repeat fixed; margin: 0; padding: 24px; color: #111827; }
-
-
-
-    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
-    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; }
-    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
-    .tabs, .filters { display: flex; flex-wrap: wrap; gap: 10px; }
-    button.tab, button.pill, button.mode { padding: 10px 18px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 18px; font-weight: 600; }
-    button.active { background: #065f46; color: #fff; border-color: #065f46; }
-    .notice { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 18px; font-size: 18px; line-height: 1.5; }
-    form { display: grid; gap: 12px; }
-    input, textarea, select { width: 100%; padding: 14px 16px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 19px; box-sizing: border-box; }
-    button.primary { background: #111827; color: #fff; border: 0; border-radius: 10px; padding: 14px 22px; font-size: 19px; font-weight: 700; cursor: pointer; width: fit-content; }
-    table { width: 100%; border-collapse: collapse; font-size: 18px; }
-    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #e5e7eb; }
-    th { background: #f9fafb; color: #374151; font-size: 18px; }
-    .post { border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; margin-bottom: 14px; font-size: 19px; }
-    .gate-banner { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 18px; font-size: 18px; }
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 19px;
+      line-height: 1.5;
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      color: #111827;
+      background:
+        linear-gradient(rgba(10, 18, 28, 0.35), rgba(10, 18, 28, 0.45)),
+        url("./kilimanjaro-bg.jpg") center / cover no-repeat fixed;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .tabs, .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button.tab, button.pill, button.mode {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+    }
+    button.active {
+      background: #065f46;
+      color: #fff;
+      border-color: #065f46;
+    }
+    .notice {
+      background: rgba(255, 251, 235, 0.94);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    form {
+      display: grid;
+      gap: 12px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 19px;
+      box-sizing: border-box;
+      background: #fff;
+      color: #111827;
+    }
+    button.primary {
+      background: #111827;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 22px;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 18px;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background: rgba(249, 250, 251, 0.92);
+      color: #374151;
+      font-size: 18px;
+    }
+    .post {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+    .gate-banner {
+      background: rgba(254, 242, 242, 0.95);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 18px;
+    }
   </style>
 </head>
 <body>
@@ -35,33 +132,45 @@
     <section class="card top">
       <div>
         <h1 style="margin:0 0 4px;font-size:22px;">TMMMC Private Lounges</h1>
-        <div id="memberMeta" style="font-size:13px;color:#4b5563;">Loading member status...</div>
+        <div id="memberSummary" style="color:#4b5563;font-size:18px;">Member Lounge</div>
       </div>
       <div class="tabs">
-        <button class="mode active" id="tableModeBtn" type="button">Table View</button>
-        <button class="mode" id="feedModeBtn" type="button">Feed View</button>
+        <button id="tableModeBtn" class="mode active" type="button">Table View</button>
+        <button id="feedModeBtn" class="mode" type="button">Feed View</button>
+      </div>
+    </section>
+
+    <section class="card" style="display:grid;gap:14px;">
+      <div id="roomTabs" class="tabs">
+        <button class="tab active" data-room="Reading Club &amp; Cafe" type="button">Reading Club &amp; Cafe</button>
+        <button class="tab" data-room="New Member Onboarding" type="button">New Member Onboarding</button>
+        <button class="tab" data-room="Ecosystem &amp; Events" type="button">Ecosystem &amp; Events</button>
+      </div>
+      <div class="notice">
+        <strong>Member Protocol:</strong> No recruiting or soliciting allowed. See something, say something.
       </div>
     </section>
 
     <section class="card">
-      <div class="tabs" id="roomTabs"></div>
-      <div class="notice" id="pinnedNotice" style="margin-top:12px;"></div>
-    </section>
-
-    <section class="card">
-      <h2 style="margin:0 0 10px;font-size:18px;">Share in Lounge</h2>
+      <h2 style="margin:0 0 12px;font-size:20px;">Share in Lounge</h2>
       <form id="postForm">
-        <input id="postTitle" type="text" required placeholder="Post title..." />
-        <textarea id="postBody" rows="3" required placeholder="Mission-focused note, reading reflection, or event update..."></textarea>
+        <input id="postTitle" type="text" placeholder="Post title..." required />
+        <textarea id="postBody" rows="3" placeholder="Mission-focused note, reading reflection, or event update..." required></textarea>
         <button class="primary" type="submit">Publish Post</button>
       </form>
     </section>
 
     <section class="card">
-      <div class="top" style="margin-bottom:12px;">
-        <h2 style="margin:0;font-size:18px;">Lounge Entries</h2>
-        <div class="filters" id="pillarFilters"></div>
+      <div class="top" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:20px;">Lounge Entries</h2>
+        <div id="pillarFilters" class="filters">
+          <button class="pill active" data-pillar="All" type="button">All</button>
+          <button class="pill" data-pillar="Restoration" type="button">Restoration</button>
+          <button class="pill" data-pillar="Rejuvenation" type="button">Rejuvenation</button>
+          <button class="pill" data-pillar="Reunification" type="button">Reunification</button>
+        </div>
       </div>
+
       <div id="tableView">
         <table>
           <thead>
@@ -73,115 +182,114 @@
               <th>Author</th>
             </tr>
           </thead>
-          <tbody id="postsTbody"></tbody>
+          <tbody id="postsTableBody"></tbody>
         </table>
       </div>
+
       <div id="feedView" style="display:none;"></div>
     </section>
   </div>
 
   <script>
-    const ROOMS = [
-      {
-        id: 'fd2014f9-1f90-41d3-9dc1-c47e1d0905',
-        title: 'Reading Club & Cafe',
-        pillar: 'Rejuvenation',
-        notice: 'Member Protocol: No recruiting or soliciting allowed. See something, say something.'
-      },
-      {
-        id: '7444def5-3b0d-47e3-8829-55029c3c',
-        title: 'New Member Onboarding',
-        pillar: 'Restoration',
-        notice: 'Member Protocol: Only approved TMMMC tracks in this lounge. Zero-tolerance eviction for violations.'
-      },
-      {
-        id: '3cc0b500-0db5-449b-9a31-de5c97be',
-        title: 'Ecosystem & Events',
-        pillar: 'Reunification',
-        notice: 'Member Protocol: Respectful, mission-focused dialogue only. See something, say something.'
-      }
-    ];
-    const PILLARS = ['All', 'Restoration', 'Rejuvenation', 'Reunification'];
+    let activeRoom = 'Reading Club & Cafe';
+    let activePillar = 'All';
 
-    const onboarding = JSON.parse(localStorage.getItem('tmmmc_onboarding') || 'null');
-    if (!onboarding || !onboarding.conduct_agreed) {
-      document.getElementById('gateAlert').style.display = 'block';
-      document.getElementById('memberMeta').textContent = 'Guest preview — conduct gate pending';
-    } else {
-      document.getElementById('memberMeta').textContent =
-        `${onboarding.full_name} · ${onboarding.track} · ${onboarding.welcome_tokens || 10} welcome tokens`;
+    function getMember() {
+      try {
+        return JSON.parse(localStorage.getItem('tmmmc_member') || 'null');
+      } catch (e) {
+        return null;
+      }
     }
 
-    let activeRoom = ROOMS[0];
-    let activePillar = 'All';
-    let posts = JSON.parse(localStorage.getItem('tmmmc_lounge_posts') || '[]');
+    function getPosts() {
+      try {
+        return JSON.parse(localStorage.getItem('tmmmc_lounge_posts') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
 
-    const roomTabs = document.getElementById('roomTabs');
-    const pillarFilters = document.getElementById('pillarFilters');
-
-    function renderTabs() {
-      roomTabs.innerHTML = '';
-      ROOMS.forEach((r) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tab' + (r.id === activeRoom.id ? ' active' : '');
-        btn.textContent = r.title;
-        btn.onclick = () => { activeRoom = r; renderAll(); };
-        roomTabs.appendChild(btn);
-      });
-
-      pillarFilters.innerHTML = '';
-      PILLARS.forEach((p) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pill' + (p === activePillar ? ' active' : '');
-        btn.textContent = p;
-        btn.onclick = () => { activePillar = p; renderPosts(); };
-        pillarFilters.appendChild(btn);
-      });
+    function renderMember() {
+      const member = getMember();
+      const summary = document.getElementById('memberSummary');
+      const gateAlert = document.getElementById('gateAlert');
+      if (member && member.name) {
+        summary.textContent = member.name + ' · ' + (member.path || 'Member') + ' · ' + (member.tokens ?? 10) + ' welcome tokens';
+        gateAlert.style.display = member.agreed ? 'none' : 'block';
+      } else {
+        summary.textContent = 'Marsha Hubbard · ITA (PlanNet/InteleTravel) · 10 welcome tokens';
+        gateAlert.style.display = 'none';
+      }
     }
 
     function renderPosts() {
-      const visible = posts.filter((p) =>
-        p.roomId === activeRoom.id && (activePillar === 'All' || p.pillar === activePillar)
+      const posts = getPosts().filter(p =>
+        (!activeRoom || p.room === activeRoom) &&
+        (activePillar === 'All' || p.pillar === activePillar)
       );
-      const tbody = document.getElementById('postsTbody');
-      const feed = document.getElementById('feedView');
-      tbody.innerHTML = '';
-      feed.innerHTML = '';
 
-      if (!visible.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:#6b7280;">No posts in this view yet.</td></tr>';
-        feed.innerHTML = '<p style="color:#6b7280;">No posts in this view yet.</p>';
+      const tbody = document.getElementById('postsTableBody');
+      const feed = document.getElementById('feedView');
+
+      if (!posts.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#6b7280;">No posts in this view yet.</td></tr>';
+        feed.innerHTML = '<div class="post" style="color:#6b7280;">No posts in this view yet.</div>';
         return;
       }
 
-      visible.forEach((p) => {
-        tbody.innerHTML += `<tr><td>${p.title}</td><td>${p.roomTitle}</td><td>${p.pillar}</td><td>${p.status}</td><td>${p.author}</td></tr>`;
-        feed.innerHTML += `<article class="post"><strong>${p.title}</strong> <span style="color:#6b7280;font-size:12px;">(${p.pillar})</span><p style="margin:6px 0 0;">${p.body}</p></article>`;
-      });
+      tbody.innerHTML = posts.map(p =>
+        '<tr><td>' + escapeHtml(p.title) + '</td><td>' + escapeHtml(p.room) + '</td><td>' +
+        escapeHtml(p.pillar || 'Restoration') + '</td><td>Published</td><td>' + escapeHtml(p.author || 'Member') + '</td></tr>'
+      ).join('');
+
+      feed.innerHTML = posts.map(p =>
+        '<article class="post"><div style="font-weight:700;margin-bottom:6px;">' + escapeHtml(p.title) +
+        '</div><div style="margin-bottom:8px;">' + escapeHtml(p.body) +
+        '</div><div style="font-size:16px;color:#4b5563;">' + escapeHtml(p.room) + ' · ' +
+        escapeHtml(p.pillar || 'Restoration') + ' · ' + escapeHtml(p.author || 'Member') + '</div></article>'
+      ).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
     function renderAll() {
-      document.getElementById('pinnedNotice').textContent = activeRoom.notice;
-      renderTabs();
+      renderMember();
       renderPosts();
     }
 
-    document.getElementById('postForm').addEventListener('submit', (e) => {
+    document.querySelectorAll('#roomTabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#roomTabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRoom = btn.dataset.room;
+        renderPosts();
+      });
+    });
+
+    document.querySelectorAll('#pillarFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pillarFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePillar = btn.dataset.pillar;
+        renderPosts();
+      });
+    });
+
+    document.getElementById('postForm').addEventListener('submit', e => {
       e.preventDefault();
-      if (!onboarding || !onboarding.conduct_agreed) {
-        window.location.href = './onboarding.html';
-        return;
-      }
+      const member = getMember();
+      const posts = getPosts();
       posts.unshift({
         title: document.getElementById('postTitle').value.trim(),
         body: document.getElementById('postBody').value.trim(),
-        roomId: activeRoom.id,
-        roomTitle: activeRoom.title,
-        pillar: activeRoom.pillar,
-        status: 'published',
-        author: onboarding.full_name
+        room: activeRoom,
+        pillar: activePillar === 'All' ? 'Restoration' : activePillar,
+        author: (member && member.name) || 'Marsha Hubbard'
       });
       localStorage.setItem('tmmmc_lounge_posts', JSON.stringify(posts));
       e.target.reset();
