@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Profile | TMMMC</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1f4b;
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-block;
+      background: #e6be1a;
+      color: #0b1f4b;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #f5c518;
+      border: 2px solid #f5c518;
+    }
+    .card {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #f5c518;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #f5c518;
+      background: #e2e8f0;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 14px 0 6px;
+      font-size: 18px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+    .post {
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+    }
+    .post:first-child { border-top: none; }
+    .tag {
+      display: inline-block;
+      background: #0b1f4b;
+      color: #f5c518;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .status {
+      font-size: 17px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="/lounges.html" class="btn btn-outline">← Back to Lounges</a>
+      <a href="https://the-mastersmind.com" class="btn btn-outline">TMMMC Main Hub</a>
+    </div>
+
+    <!-- Profile View -->
+    <div class="card">
+      <div class="profile-header">
+        <img id="avatarPreview" class="avatar" src="https://via.placeholder.com/96?text=TMMMC" alt="Member Avatar" />
+        <div>
+          <h1 id="displayName" style="margin:0; font-size:28px;">Loading profile...</h1>
+          <div id="handleText" style="color:#475569; font-size:18px;">@username</div>
+        </div>
+      </div>
+      <p id="bioText" style="margin-top:16px; font-size:19px;"></p>
+    </div>
+
+    <!-- Edit My Space (shown when viewing your own logged-in profile) -->
+    <div class="card" id="editCard" style="display:none;">
+      <h2 style="margin-top:0; font-size:24px;">Edit My Profile</h2>
+      <label for="fullNameInput">Full Name</label>
+      <input type="text" id="fullNameInput" placeholder="Your name" />
+
+      <label for="usernameInput">Username (handle, no spaces)</label>
+      <input type="text" id="usernameInput" placeholder="e.g. marsha" />
+
+      <label for="bioInput">Bio</label>
+      <textarea id="bioInput" rows="3" placeholder="Tell members what you're building..."></textarea>
+
+      <label for="avatarFile">Upload Profile Photo (JPG, PNG, or WebP, max 5 MB)</label>
+      <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp" style="font-size:17px;" />
+
+      <div style="margin-top:18px;">
+        <button class="btn" id="saveProfileBtn">Save My Profile</button>
+      </div>
+      <div class="status" id="saveStatus"></div>
+    </div>
+
+    <!-- Member's Posts -->
+    <div class="card">
+      <h2 style="margin-top:0; font-size:24px;">Member Posts</h2>
+      <div id="postsList">Loading posts...</div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://bpdxhsryvsjraagodkff.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedHandle = params.get('u');
+    let currentUser = null;
+    let activeProfile = null;
+
+    async function loadProfilePage() {
+      const { data: { user } } = await sb.auth.getUser();
+      currentUser = user;
+
+      let query = sb.from('profiles').select('*');
+      if (requestedHandle) {
+        query = query.eq('username', requestedHandle);
+      } else if (currentUser) {
+        query = query.eq('id', currentUser.id);
+      } else {
+        document.getElementById('displayName').textContent = 'Sign in to view your space';
+        document.getElementById('handleText').textContent = 'or open profile.html?u=username';
+        document.getElementById('postsList').textContent = 'Please sign in from the main lounge.';
+        return;
+      }
+
+      const { data: profile, error } = await query.maybeSingle();
+      if (error || !profile) {
+        document.getElementById('displayName').textContent = 'Profile not set up yet';
+        document.getElementById('handleText').textContent = requestedHandle ? '@' + requestedHandle : '';
+        if (currentUser && !requestedHandle) {
+          document.getElementById('editCard').style.display = 'block';
+        }
+        document.getElementById('postsList').textContent = 'No posts yet.';
+        return;
+      }
+
+      activeProfile = profile;
+      document.getElementById('displayName').textContent = profile.full_name || 'TMMMC Member';
+      document.getElementById('handleText').textContent = profile.username ? '@' + profile.username : '@member';
+      document.getElementById('bioText').textContent = profile.bio || '';
+      if (profile.avatar_url) {
+        document.getElementById('avatarPreview').src = profile.avatar_url;
+      }
+
+      if (currentUser && currentUser.id === profile.id) {
+        document.getElementById('editCard').style.display = 'block';
+        document.getElementById('fullNameInput').value = profile.full_name || '';
+        document.getElementById('usernameInput').value = profile.username || '';
+        document.getElementById('bioInput').value = profile.bio || '';
+      }
+
+      loadPosts(profile.id);
+    }
+
+    async function loadPosts(authorId) {
+      const { data: posts } = await sb
+        .from('community_posts')
+        .select('id, title, body, pillar_tag, status, flagged_for_review')
+        .eq('author_id', authorId)
+        .eq('flagged_for_review', false);
+
+      const container = document.getElementById('postsList');
+      if (!posts || posts.length === 0) {
+        container.textContent = 'No posts yet.';
+        return;
+      }
+      container.innerHTML = posts.map(p => `
+        <div class="post">
+          ${p.pillar_tag ? `<span class="tag">${p.pillar_tag}</span>` : ''}
+          <h3 style="margin:4px 0 6px; font-size:21px;">${p.title || ''}</h3>
+          <p style="margin:0; font-size:18px;">${p.body || ''}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('saveStatus');
+      if (!currentUser) {
+        statusEl.textContent = 'Please sign in first.';
+        return;
+      }
+      statusEl.textContent = 'Saving...';
+
+      let avatarUrl = activeProfile ? activeProfile.avatar_url : null;
+      const fileInput = document.getElementById('avatarFile');
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        const filePath = `${currentUser.id}/${Date.now()}-${file.name}`;
+        const { error: uploadErr } = await sb.storage.from('member-media').upload(filePath, file, { upsert: true });
+        if (!uploadErr) {
+          const { data: pub } = sb.storage.from('member-media').getPublicUrl(filePath);
+          avatarUrl = pub.publicUrl;
+        }
+      }
+
+      const payload = {
+        id: currentUser.id,
+        full_name: document.getElementById('fullNameInput').value.trim(),
+        username: document.getElementById('usernameInput').value.trim().toLowerCase(),
+        bio: document.getElementById('bioInput').value.trim(),
+        avatar_url: avatarUrl,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await sb.from('profiles').upsert(payload);
+      if (error) {
+        statusEl.textContent = 'Error: ' + error.message;
+      } else {
+        statusEl.textContent = 'Profile saved!';
+        loadProfilePage();
+      }
+    });
+
+    loadProfilePage();
+  </script>
+</body>
+</html>
